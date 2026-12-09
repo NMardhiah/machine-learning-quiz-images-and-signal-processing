@@ -67,6 +67,28 @@ h1,h2,.qt,.big{font-family:Fredoka,Nunito,sans-serif;letter-spacing:-.01em}
 #play.rv .qt{padding:8px 16px;font-size:clamp(18px,2vw,26px)}
 #play.rv .why{padding:8px 14px}
 #play.rv .tal i{max-height:30px}
+.stage{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:12px}
+.side{display:flex;flex-direction:column;gap:10px;min-height:0}
+.stage>.pic{cursor:zoom-in;border-radius:16px}
+.stage>.pic:hover{background:rgba(255,255,255,.05)}
+@media(min-width:900px){
+.stage{flex-direction:row;align-items:stretch}
+.stage>.pic{flex:1 1 0}
+.side{flex:0 0 clamp(300px,32vw,460px);justify-content:center;overflow-y:auto}
+.side .ans{grid-template-columns:1fr;gap:8px}
+.side .t{min-height:clamp(58px,10vh,120px);font-size:clamp(16px,1.35vw,28px)}
+.side .t svg{width:clamp(28px,2.2vw,44px);height:clamp(28px,2.2vw,44px)}
+.side .why{grid-template-columns:1fr;gap:8px}
+.side .tal{justify-content:center}
+#play.rv .side .t{min-height:44px;padding:6px 14px}
+#play.rv .side .why p{font-size:15px;line-height:1.35}
+}
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(10,16,70,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:zoom-out;padding:16px}
+.zoom[hidden]{display:none}
+.zin{flex:1 1 0;width:100%;overflow:hidden}
+.zin .pn{background:rgba(255,255,255,.08)}
+.zin figcaption{font-size:18px;max-width:none}
+.zhint{color:#c4ccff;font-weight:700;font-size:14px}
 .lbar{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;flex:none}
 .lbar[hidden]{display:none}
 .lbar .lab{font-weight:800;color:#c4ccff;font-size:14px;white-space:nowrap}
@@ -80,7 +102,7 @@ h1,h2,.qt,.big{font-family:Fredoka,Nunito,sans-serif;letter-spacing:-.01em}
 .lbar .fr{margin-left:auto;min-height:36px;padding:6px 14px;flex:none}
 .qt{background:var(--card);color:var(--ink);border-radius:14px;padding:14px 20px;text-align:center;font-weight:600;font-size:clamp(20px,2.6vw,32px);line-height:1.15;text-wrap:balance;box-shadow:0 4px 0 var(--bg2)}
 .pic{--ph:180px;flex:1 1 0;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.6vw,20px);padding:4px}
-.pic.many{gap:clamp(6px,1vw,12px)}
+.pic.many{gap:clamp(6px,1vw,12px);flex-wrap:wrap;align-content:center}
 .sb{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .snd{background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:800;min-height:38px}
 .snd:active{transform:scale(.96)}
@@ -168,7 +190,7 @@ h1,h2,.qt,.big{font-family:Fredoka,Nunito,sans-serif;letter-spacing:-.01em}
 html,body{height:auto}.scr{min-height:100svh;height:auto}
 .hero{grid-template-columns:1fr}.join{width:100%}
 .why{grid-template-columns:1fr}.tal{justify-content:center}
-.pic{flex:none;overflow:visible;flex-wrap:wrap}
+.pic{flex:none;overflow:visible;flex-wrap:wrap}.stage{flex:none}
 .t{min-height:64px;padding:12px;gap:10px}.t svg{width:26px;height:26px}
 .ring{width:54px;height:54px}.pill{padding:6px 10px}
 }
@@ -183,7 +205,7 @@ html,body{height:auto}.scr{min-height:100svh;height:auto}
    <h1>Chapter 6: Image &amp; Signal Processing</h1>
    <p>Machine Learning quiz, Tutorial 9. A faster correct answer scores more points.</p>
    <div class="opts"><button class="go" id="start">Start quiz</button><button class="chip" id="mus" aria-pressed="true">Music on</button></div>
-   <div class="keys">Space: reveal or next · P: pause · M: music</div>
+   <div class="keys">Space: reveal or next · Z: enlarge picture · F: full screen · P: pause · M: music</div>
   </div>
   <div class="join">
    <div class="jhead" id="jhead">Starting live game…</div>
@@ -199,17 +221,22 @@ html,body{height:auto}.scr{min-height:100svh;height:auto}
  <div class="bar">
   <div class="l"><span class="pill" id="qn">Question 1 of 10</span><span class="pill" id="cnt" hidden></span></div>
   <div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="5"/><circle id="arc" cx="20" cy="20" r="17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="0"/></svg><b id="sec">60</b></div>
-  <div class="r"><span class="pill" id="pts">0 pts</span><button class="btn ghost" id="mus2" aria-label="Toggle music">♪</button><button class="btn ghost" id="pause">Pause</button><button class="btn" id="act">Reveal</button></div>
+  <div class="r"><span class="pill" id="pts">0 pts</span><button class="btn ghost" id="mus2" aria-label="Toggle music">♪</button><button class="btn ghost" id="fsb" aria-label="Full screen" title="Full screen (F)">⛶</button><button class="btn ghost" id="pause">Pause</button><button class="btn" id="act">Reveal</button></div>
  </div>
  <div class="lbar" id="lbar" hidden></div>
  <div class="qt" id="qt"></div>
- <div class="pic" id="pic"></div>
- <div class="why" id="why" hidden>
-  <div><div class="v" id="ver"></div><p id="exp"></p></div>
-  <div><div class="tlab" id="tlab">Class answers</div><div class="tal" id="tal"></div></div>
+ <div class="stage">
+  <div class="pic" id="pic" title="Click to enlarge (Z)"></div>
+  <div class="side">
+   <div class="why" id="why" hidden>
+    <div><div class="v" id="ver"></div><p id="exp"></p></div>
+    <div><div class="tlab" id="tlab">Class answers</div><div class="tal" id="tal"></div></div>
+   </div>
+   <div class="ans" id="ans"></div>
+  </div>
  </div>
- <div class="ans" id="ans"></div>
 </section>
+<div class="zoom" id="zoom" hidden><div class="zin pic" id="zin"></div><div class="zhint">Click anywhere or press Esc to close</div></div>
 
 <section class="scr" id="board" hidden>
  <h1 id="bt">Scoreboard</h1>
@@ -511,7 +538,7 @@ const tick=t=>{if(!H.run||H.done)return;H.left=Math.max(0,H.left-(t-H.last)/1000
  const s=Math.ceil(H.left);if(s!==H.lastSec){H.lastSec=s;if(s<=5&&s>0)sfx('tick')}
  if(H.left<=0){sfx('up');reveal();return}H.raf=requestAnimationFrame(tick)};
 
-const loadQ=()=>{const q=Q[H.i];H.done=false;H.phase='q';show('play');
+const loadQ=()=>{const q=Q[H.i];H.done=false;H.phase='q';show('play');zoomClose();
  $('qn').textContent=`Question ${H.i+1} of ${Q.length}`;$('pts').textContent=hasPlayers()?plu(H.players.size,'player'):`${H.score} pts`; $('qt').textContent=q.q;$('pic').className='pic'+(q.p==='aug'?' many':'');$('pic').innerHTML=pics[q.p]();requestAnimationFrame(fit);
  $('ans').className='ans'+(hasPlayers()?' lock':'');$('ans').innerHTML=q.o.map((o,j)=>`<button class="t t${j}" data-j="${j}" aria-label="Answer ${j+1}: ${esc(o)}">${shapes[j]}<span>${esc(o)}</span><span class="m"></span></button>`).join('');
  $('why').hidden=true;$('act').textContent=hasPlayers()?'End question':'Reveal';$('pause').hidden=false;$('pause').textContent='Pause';
@@ -522,14 +549,23 @@ const loadQ=()=>{const q=Q[H.i];H.done=false;H.phase='q';show('play');
 const drawTal=()=>{const t=H.tally[H.i],m=Math.max(1,...t),live=hasPlayers();$('tal').parentElement.hidden=!live;if(!live)return;
  $('tal').innerHTML=t.map((c,j)=>`<div><span>${c}</span><i style="height:${8+c/m*52}px;background:${cols[j]}"></i>${shapes[j].replace('<svg','<svg width="18" height="18"')}</div>`).join('')};
 /* size the pictures to the space left between the question and the answers, so nothing overlaps */
-const fit=()=>{const pic=$('pic');if($('play').hidden)return;const fs=[...pic.querySelectorAll('.pn')];if(!fs.length)return;
- if(innerWidth<=700){pic.style.setProperty('--ph',Math.min(170,(innerWidth-60)/(fs.length>2?3:2)/Math.max(...fs.map(f=>+f.dataset.ar||1)))+'px');return}
- const r=pic.getBoundingClientRect(),arrows=pic.querySelectorAll('.arr').length,arw=Math.max(...fs.map(f=>+f.dataset.ar||1));
- const extra=20+22+(pic.querySelector('svg.h')?46:0)+(pic.querySelector('.snd')?46:0)+(pic.querySelector('figcaption')&&fs.some(f=>f.querySelector('figcaption').textContent.length>34)?20:0);
- const byH=r.height-8-extra,byW=(r.width-arrows*70-(fs.length-1)*16)/fs.length-20;
- pic.style.setProperty('--ph',Math.max(50,Math.min(270,byH,byW/arw))+'px')};
+/* size pictures to fill the box they sit in (main stage or the enlarged view) without overlapping anything */
+const fitEl=(pic,cap)=>{const fs=[...pic.querySelectorAll('.pn')];if(!fs.length)return;
+ if(innerWidth<=700&&pic.id==='pic'){pic.style.setProperty('--ph',Math.min(170,(innerWidth-60)/(fs.length>2?3:2)/Math.max(...fs.map(f=>+f.dataset.ar||1)))+'px');return}
+ const r=pic.getBoundingClientRect(),arrows=pic.querySelectorAll('.arr').length,arw=Math.max(...fs.map(f=>+f.dataset.ar||1)),n=fs.length;
+ const extra=24+22+(pic.querySelector('svg.h')?46:0)+(pic.querySelector('.snd')?46:0)+(fs.some(f=>f.querySelector('figcaption').textContent.length>34)?20:0);
+ const one=Math.min((r.height-8-extra),((r.width-arrows*70-(n-1)*16)/n-20)/arw);
+ let ph=one;if(n>3){const cols=Math.ceil(n/2);ph=Math.max(one,Math.min((r.height-16)/2-extra,((r.width-(cols-1)*12)/cols-20)/arw))}
+ pic.style.setProperty('--ph',Math.max(50,Math.min(cap,ph))+'px')};
+const fit=()=>{if(!$('play').hidden)fitEl($('pic'),680)};
 const picRO=new ResizeObserver(()=>fit());picRO.observe($('pic'));
-$('pic').addEventListener('click',e=>{const b=e.target.closest('.snd');if(b)playSnd(b.dataset.snd)});
+const zoomOpen=()=>{const z=$('zin');z.className='zin pic'+($('pic').classList.contains('many')?' many':'');z.innerHTML=$('pic').innerHTML;$('zoom').hidden=false;requestAnimationFrame(()=>fitEl(z,2000))};
+const zoomClose=()=>{$('zoom').hidden=true;$('zin').innerHTML=''};
+$('pic').addEventListener('click',e=>{const b=e.target.closest('.snd');if(b){playSnd(b.dataset.snd);return}zoomOpen()});
+$('zoom').addEventListener('click',e=>{const b=e.target.closest('.snd');if(b){playSnd(b.dataset.snd);return}zoomClose()});
+addEventListener('resize',()=>{if(!$('zoom').hidden)fitEl($('zin'),2000)});
+const fullscreen=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+$('fsb').addEventListener('click',fullscreen);
 
 const reveal=()=>{if(H.done)return;H.done=true;H.run=false;cancelAnimationFrame(H.raf);const q=Q[H.i],p=H.picks[H.i],i=H.i;
  H.phase='reveal';want(null);sfx('reveal');
@@ -589,6 +625,9 @@ document.addEventListener('pointerdown',()=>{if(!IS_PLAYER&&M.on&&!M.timer&&M.wa
 
 document.addEventListener('keydown',e=>{if(IS_PLAYER||e.target.closest('input,textarea'))return;
  if(e.key==='m'||e.key==='M'){setMus(!M.on);return}
+ if(e.key==='f'||e.key==='F'){fullscreen();return}
+ if(!$('zoom').hidden){if(e.key==='Escape'||e.key==='z'||e.key==='Z'||e.key===' '){e.preventDefault();zoomClose()}return}
+ if((e.key==='z'||e.key==='Z')&&!$('play').hidden){zoomOpen();return}
  if(!$('lobby').hidden&&(e.key==='Enter'||e.key===' ')&&e.target.tagName!=='BUTTON'){e.preventDefault();$('start').click();return}
  if(!$('board').hidden&&(e.key===' '||e.key==='Enter')&&e.target.tagName!=='BUTTON'){e.preventDefault();next();return}
  if($('play').hidden)return;
